@@ -1,0 +1,382 @@
+/*
+ * Minimal starter stylesheet for Campus Event Management System.
+ * TODO (Team Member 3): Improve responsive styling, spacing, and mobile layout.
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  background-color: #f7f7f7;
+  line-height: 1.5;
+}
+
+a {
+  color: #1d4ed8;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #ddd;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  font-size: 1.05rem;
+}
+
+.navbar-brand a {
+  color: #111;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 16px;
+}
+
+/* Layout */
+.main-content {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.page-container {
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  padding: 20px;
+}
+
+.section-block {
+  margin-top: 24px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Hero */
+.hero-section {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  background-color: #1d4ed8;
+  color: #ffffff;
+  border: 1px solid #1d4ed8;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.btn:hover {
+  text-decoration: none;
+  background-color: #1e40af;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #1d4ed8;
+}
+
+.btn-secondary:hover {
+  background-color: #eff6ff;
+}
+
+/* Categories */
+.category-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.category-chip {
+  padding: 4px 10px;
+  border: 1px solid #ccc;
+  background-color: #f3f4f6;
+  font-size: 0.85rem;
+}
+
+/* Filters */
+.filters-bar {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #ccc;
+  padding: 6px 10px;
+  flex: 1;
+}
+
+.search-input-wrapper input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+.filters-bar select {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+}
+
+/* Event List & Cards */
+.event-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.event-card {
+  border: 1px solid #ddd;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.event-image-placeholder {
+  height: 110px;
+  background-color: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.event-card-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.event-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: #374151;
+  background-color: #f3f4f6;
+  border: 1px solid #d1d5db;
+  padding: 2px 6px;
+  align-self: flex-start;
+  margin-bottom: 8px;
+}
+
+.event-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+}
+
+.event-description {
+  font-size: 0.88rem;
+  color: #444;
+  margin: 0 0 10px 0;
+}
+
+.event-meta p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+  font-size: 0.82rem;
+  color: #555;
+}
+
+.event-card-actions {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+/* Details */
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.details-card {
+  border: 1px solid #ddd;
+  padding: 16px;
+}
+
+.details-info p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.details-actions {
+  margin-top: 16px;
+}
+
+/* Forms */
+.event-summary-box {
+  border: 1px solid #ddd;
+  background-color: #f9fafb;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.event-summary-box h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.1rem;
+}
+
+.basic-form {
+  max-width: 520px;
+}
+
+.form-group {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: bold;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 8px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.status-message {
+  margin-top: 12px;
+  padding: 8px 10px;
+  background-color: #fef3c7;
+  border: 1px solid #f59e0b;
+  font-size: 0.9rem;
+}
+
+/* Registrations */
+.registration-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.registration-card {
+  border: 1px solid #ddd;
+  padding: 14px;
+}
+
+.registration-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.registration-card-header h3 {
+  margin: 0 0 4px 0;
+}
+
+.status-badge {
+  padding: 3px 8px;
+  background-color: #e0f2fe;
+  border: 1px solid #7dd3fc;
+  font-size: 0.8rem;
+}
+
+.registration-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.registration-details {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  font-size: 0.9rem;
+}
+
+/* Organizer Dashboard */
+.stats-grid {
+  display: flex;
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.stat-box {
+  border: 1px solid #ddd;
+  padding: 14px;
+  min-width: 180px;
+  background-color: #f9fafb;
+}
+
+.stat-box h3 {
+  margin: 0 0 6px 0;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.stat-number {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.placeholder-note {
+  padding: 12px;
+  border: 1px dashed #ccc;
+  background-color: #fafafa;
+}
