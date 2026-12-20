@@ -2,6 +2,8 @@ import { sampleEvents } from '../data/events';
 
 const REGISTRATIONS_KEY = 'campus_events_registrations';
 const CUSTOM_EVENTS_KEY = 'campus_events_custom_events';
+const BOOKMARKS_KEY = 'campus_events_bookmarks';
+const INTERESTS_KEY = 'campus_events_interests';
 
 function safeReadJson(key, fallback) {
   try {
@@ -171,4 +173,117 @@ export function saveCustomEvent(eventData) {
     message: `Event "${newEvent.title}" created successfully!`,
     event: newEvent,
   };
+}
+
+/**
+ * Bookmark / Wishlist helpers.
+ */
+export function getBookmarks() {
+  return safeReadJson(BOOKMARKS_KEY, []);
+}
+
+export function isBookmarked(eventId) {
+  return getBookmarks().includes(eventId);
+}
+
+export function toggleBookmark(eventId) {
+  const existing = getBookmarks();
+  const updated = existing.includes(eventId)
+    ? existing.filter((id) => id !== eventId)
+    : [...existing, eventId];
+  safeWriteJson(BOOKMARKS_KEY, updated);
+  return updated;
+}
+
+/**
+ * Student interest preferences for Smart Event Recommendations.
+ */
+export function getSelectedInterests() {
+  return safeReadJson(INTERESTS_KEY, ['AI', 'Technology']);
+}
+
+export function saveSelectedInterests(interests) {
+  safeWriteJson(INTERESTS_KEY, interests);
+  return interests;
+}
+
+/**
+ * Parse an event's date + time string into a Date object.
+ */
+export function parseEventDateTime(dateStr, timeStr = '09:00 AM') {
+  if (!dateStr) return null;
+  const match = /^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i.exec((timeStr || '').trim());
+  let hours = 9;
+  let minutes = 0;
+
+  if (match) {
+    hours = parseInt(match[1], 10);
+    minutes = parseInt(match[2], 10);
+    const meridiem = (match[3] || '').toUpperCase();
+    if (meridiem === 'PM' && hours < 12) hours += 12;
+    if (meridiem === 'AM' && hours === 12) hours = 0;
+  }
+
+  const [year, month, day] = dateStr.split('-').map(Number);
+  if (!year || !month || !day) return null;
+  return new Date(year, month - 1, day, hours, minutes, 0, 0);
+}
+
+const INTEREST_KEYWORDS = {
+  AI: ['ai', 'machine learning', 'data science', 'neural', 'hackathon'],
+  Technology: ['tech', 'software', 'coding', 'web', 'cloud', 'devops', 'ai', 'technical', 'hackathon'],
+  'Web Development': ['web', 'react', 'full-stack', 'api', 'javascript', 'frontend'],
+  Hackathon: ['hackathon', 'coding marathon', 'hacksphere'],
+  Workshop: ['workshop', 'bootcamp', 'hands-on'],
+  'Cloud & DevOps': ['cloud', 'devops', 'docker', 'ci/cd'],
+  'Competitive Programming': ['competitive programming', 'algorithm', 'coderush', 'coding'],
+  Cultural: ['cultural', 'music', 'dance', 'art', 'drama'],
+  Sports: ['sports', 'badminton', 'football', 'tournament', 'athletics'],
+  Entrepreneurship: ['entrepreneurship', 'startup', 'pitch', 'investor', 'e-cell'],
+};
+
+/**
+ * Recommend upcoming events matching the student's selected interests.
+ */
+export function getRecommendedEvents(interests, limit = 6) {
+  const allEvents = getAllEvents();
+  const now = Date.now();
+  const upcoming = allEvents
+    .filter((evt) => {
+      const dt = parseEventDateTime(evt.date, evt.time);
+      return dt && dt.getTime() > now;
+    })
+    .sort((a, b) => {
+      const da = parseEventDateTime(a.date, a.time)?.getTime() || 0;
+      const db = parseEventDateTime(b.date, b.time)?.getTime() || 0;
+      return da - db;
+    });
+
+  if (!interests || interests.length === 0) {
+    return upcoming.slice(0, limit);
+  }
+
+  const scored = upcoming
+    .map((event) => {
+      const searchable = `${event.title} ${event.description} ${event.category} ${event.organizer}`.toLowerCase();
+      let score = 0;
+
+      interests.forEach((interest) => {
+        if (event.category.toLowerCase() === interest.toLowerCase()) {
+          score += 3;
+        }
+        const keywords = INTEREST_KEYWORDS[interest] || [interest.toLowerCase()];
+        keywords.forEach((kw) => {
+          if (searchable.includes(kw)) {
+            score += 1;
+          }
+        });
+      });
+
+      return { event, score };
+    })
+    .filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  return scored.slice(0, limit).map((item) => item.event);
 }

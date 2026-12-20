@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { EVENT_CATEGORIES } from '../data/events';
 import { getAllEvents } from '../services/storage';
 import EventList from '../components/EventList';
+import SmartRecommendations from '../components/SmartRecommendations';
 
 function Home() {
   const allEvents = getAllEvents();
@@ -19,6 +20,9 @@ function Home() {
         <div className="hero-actions">
           <Link to="/events" className="btn">
             Browse All Events
+          </Link>
+          <Link to="/saved" className="btn btn-secondary">
+            Saved Wishlist
           </Link>
           <Link to="/my-registrations" className="btn btn-secondary">
             My Registrations
@@ -41,6 +45,8 @@ function Home() {
           ))}
         </ul>
       </section>
+
+      <SmartRecommendations />
 
       <section className="section-block">
         <div className="section-header">

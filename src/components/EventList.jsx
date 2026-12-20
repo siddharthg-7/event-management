@@ -1,6 +1,6 @@
 import EventCard from './EventCard';
 
-function EventList({ events, onClearFilters }) {
+function EventList({ events, onClearFilters, onBookmarkChange }) {
   if (!events || events.length === 0) {
     return (
       <div className="empty-state">
@@ -21,7 +21,11 @@ function EventList({ events, onClearFilters }) {
   return (
     <div className="event-list">
       {events.map((event) => (
-        <EventCard key={event.id} event={event} />
+        <EventCard
+          key={event.id}
+          event={event}
+          onBookmarkChange={onBookmarkChange}
+        />
       ))}
     </div>
   );

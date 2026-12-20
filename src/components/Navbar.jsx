@@ -11,6 +11,7 @@ function Navbar() {
       <nav className="navbar-links">
         <Link to="/">Home</Link>
         <Link to="/events">Browse Events</Link>
+        <Link to="/saved">Saved Events</Link>
         <Link to="/my-registrations">My Registrations</Link>
         <Link to="/organizer">Organizer Dashboard</Link>
       </nav>

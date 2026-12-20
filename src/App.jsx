@@ -5,6 +5,7 @@ import BrowseEvents from './pages/BrowseEvents';
 import EventDetails from './pages/EventDetails';
 import Register from './pages/Register';
 import MyRegistrations from './pages/MyRegistrations';
+import SavedEvents from './pages/SavedEvents';
 import OrganizerDashboard from './pages/OrganizerDashboard';
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
             <Route path="/events" element={<BrowseEvents />} />
             <Route path="/events/:id" element={<EventDetails />} />
             <Route path="/register/:id" element={<Register />} />
+            <Route path="/saved" element={<SavedEvents />} />
             <Route path="/my-registrations" element={<MyRegistrations />} />
             <Route path="/organizer" element={<OrganizerDashboard />} />
             <Route

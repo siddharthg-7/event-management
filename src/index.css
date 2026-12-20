@@ -245,6 +245,7 @@ a:hover {
 }
 
 .event-image-placeholder {
+  position: relative;
   height: 105px;
   background-color: #e5e7eb;
   display: flex;
@@ -254,6 +255,111 @@ a:hover {
   font-size: 0.85rem;
   font-weight: 600;
   border-bottom: 1px solid #e5e7eb;
+}
+
+.bookmark-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #d1d5db;
+  background-color: #ffffff;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.bookmark-btn:hover {
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+}
+
+.bookmark-btn-active {
+  background-color: #eff6ff;
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+}
+
+.event-card-badges,
+.details-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.countdown-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #1e40af;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+
+.countdown-expired {
+  color: #6b7280;
+  background-color: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+.inline-icon {
+  vertical-align: text-bottom;
+}
+
+.recommendations-section {
+  padding: 16px;
+  border: 1px solid #dbeafe;
+  border-radius: 6px;
+  background-color: #f8fafc;
+}
+
+.section-subtitle {
+  margin: 4px 0 12px;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.interest-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.interest-chip {
+  padding: 5px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #334155;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.interest-chip:hover {
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+}
+
+.interest-chip-active {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.interest-chip-active:hover {
+  color: #ffffff;
+  background-color: #1e40af;
 }
 
 .event-card-body {
@@ -326,6 +432,9 @@ a:hover {
 
 .details-actions {
   margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 /* Forms */

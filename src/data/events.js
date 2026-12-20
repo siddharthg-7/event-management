@@ -7,14 +7,27 @@ export const EVENT_CATEGORIES = [
   'Entrepreneurship',
 ];
 
+export const STUDENT_INTERESTS = [
+  'AI',
+  'Technology',
+  'Web Development',
+  'Hackathon',
+  'Workshop',
+  'Cloud & DevOps',
+  'Competitive Programming',
+  'Cultural',
+  'Sports',
+  'Entrepreneurship',
+];
+
 export const sampleEvents = [
   {
     id: 'evt-1',
-    title: 'Annual Campus Hackathon: HackSphere 2026',
+    title: 'Annual Campus Hackathon: HackSphere 2027',
     description:
-      'A 24-hour coding marathon where student teams build innovative software and hardware solutions for campus and community challenges. Mentors from industry and alumni will be available throughout the event.',
+      'A 24-hour coding marathon where student teams build innovative software, AI, and technology solutions for campus and community challenges. Mentors from industry and alumni will be available throughout the event.',
     category: 'Hackathon',
-    date: '2026-03-14',
+    date: '2027-01-14',
     time: '09:00 AM',
     venue: 'Main Auditorium & Innovation Lab',
     organizer: 'ACM Student Chapter',
@@ -24,9 +37,9 @@ export const sampleEvents = [
     id: 'evt-2',
     title: 'Full-Stack Web Development Bootcamp',
     description:
-      'Hands-on workshop covering modern React, REST APIs, and state management. Bring your laptop with Node.js installed. Suitable for beginners and intermediate developers.',
+      'Hands-on technology workshop covering modern React, REST APIs, and state management. Bring your laptop with Node.js installed. Suitable for beginners and intermediate developers.',
     category: 'Workshop',
-    date: '2026-03-18',
+    date: '2027-01-18',
     time: '02:00 PM',
     venue: 'CS Block, Seminar Hall 2',
     organizer: 'WebDev Club',
@@ -36,9 +49,9 @@ export const sampleEvents = [
     id: 'evt-3',
     title: 'AI & Machine Learning Tech Talk',
     description:
-      'Guest lecture and live demo on practical machine learning pipelines, model evaluation, and deployment in production systems.',
+      'Guest lecture and live demo on practical AI, machine learning pipelines, model evaluation, and modern technology deployment in production systems.',
     category: 'Technical',
-    date: '2026-03-22',
+    date: '2027-01-22',
     time: '11:00 AM',
     venue: 'Engineering Block, Room 301',
     organizer: 'AI & Data Science Society',
@@ -50,7 +63,7 @@ export const sampleEvents = [
     description:
       'An evening celebrating campus diversity with live music, folk dance performances, drama skits, and student art exhibitions.',
     category: 'Cultural',
-    date: '2026-03-25',
+    date: '2027-01-25',
     time: '05:30 PM',
     venue: 'Open Air Amphitheatre',
     organizer: 'Cultural Committee',
@@ -60,9 +73,9 @@ export const sampleEvents = [
     id: 'evt-5',
     title: 'Inter-Departmental Badminton Tournament',
     description:
-      'Singles and doubles knockout tournament open to all undergraduate and postgraduate students. Rackets and shuttlecocks available on request.',
+      'Singles and doubles knockout sports tournament open to all undergraduate and postgraduate students. Rackets and shuttlecocks available on request.',
     category: 'Sports',
-    date: '2026-03-28',
+    date: '2027-01-28',
     time: '08:30 AM',
     venue: 'Indoor Sports Complex',
     organizer: 'Campus Athletics Club',
@@ -72,9 +85,9 @@ export const sampleEvents = [
     id: 'evt-6',
     title: 'Campus Startup Pitch Day',
     description:
-      'Present your startup idea to a panel of founders and angel investors. Top 3 teams receive seed mentorship and incubation workspace access.',
+      'Present your entrepreneurship and technology startup idea to a panel of founders and angel investors. Top 3 teams receive seed mentorship and incubation workspace access.',
     category: 'Entrepreneurship',
-    date: '2026-04-02',
+    date: '2027-02-02',
     time: '03:00 PM',
     venue: 'Incubation Center Conference Room',
     organizer: 'E-Cell',
@@ -84,9 +97,9 @@ export const sampleEvents = [
     id: 'evt-7',
     title: 'Cloud & DevOps Essentials Workshop',
     description:
-      'Learn Docker containers, CI/CD pipelines with GitHub Actions, and cloud deployment fundamentals in this practical 3-hour session.',
+      'Learn Docker containers, CI/CD pipelines with GitHub Actions, and cloud technology deployment fundamentals in this practical 3-hour session.',
     category: 'Workshop',
-    date: '2026-04-05',
+    date: '2027-02-05',
     time: '10:00 AM',
     venue: 'IT Lab 4',
     organizer: 'Open Source Club',
@@ -98,7 +111,7 @@ export const sampleEvents = [
     description:
       'Individual 2-hour algorithmic problem-solving contest with 6 problems ranging from easy to hard. Great practice for technical interviews.',
     category: 'Technical',
-    date: '2026-04-10',
+    date: '2027-02-10',
     time: '04:00 PM',
     venue: 'Central Computing Center',
     organizer: 'Coding Club',
@@ -108,9 +121,9 @@ export const sampleEvents = [
     id: 'evt-9',
     title: '5-a-Side Floodlit Football Cup',
     description:
-      'Fast-paced evening 5-a-side football tournament under the floodlights. Register your department squad before slots fill up.',
+      'Fast-paced evening 5-a-side football sports tournament under the floodlights. Register your department squad before slots fill up.',
     category: 'Sports',
-    date: '2026-04-12',
+    date: '2027-02-12',
     time: '06:00 PM',
     venue: 'Main Sports Ground',
     organizer: 'Football Club',
