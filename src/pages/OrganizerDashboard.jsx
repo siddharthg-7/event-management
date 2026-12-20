@@ -1,30 +1,66 @@
 import { useState } from 'react';
-import { sampleEvents, EVENT_CATEGORIES } from '../data/events';
+import { Link } from 'react-router-dom';
+import { EVENT_CATEGORIES } from '../data/events';
+import {
+  getAllEvents,
+  getCustomEvents,
+  getRegistrationCountForEvent,
+  getRegistrations,
+  saveCustomEvent,
+} from '../services/storage';
 
-/**
- * Organizer Dashboard for viewing summary stats and creating new events.
- * TODO (Team Member 3):
- * 1. Compute dynamic total events (sampleEvents + custom events from localStorage).
- * 2. Compute dynamic registration counts per event and overall.
- * 3. Validate and persist new events created via the form below.
- * 4. Improve dashboard layout and responsive styling.
- */
+const INITIAL_EVENT_FORM = {
+  title: '',
+  description: '',
+  category: 'Technical',
+  date: '',
+  time: '',
+  venue: '',
+  organizer: '',
+  capacity: '',
+};
+
+function validateEventForm(data) {
+  const errors = {};
+
+  if (!data.title.trim() || data.title.trim().length < 3) {
+    errors.title = 'Please enter an event title (at least 3 characters).';
+  }
+  if (!data.description.trim() || data.description.trim().length < 10) {
+    errors.description = 'Please enter a description (at least 10 characters).';
+  }
+  if (!data.category) {
+    errors.category = 'Please select a category.';
+  }
+  if (!data.date) {
+    errors.date = 'Please choose an event date.';
+  }
+  if (!data.time.trim()) {
+    errors.time = 'Please enter the event time (e.g. 10:00 AM).';
+  }
+  if (!data.venue.trim()) {
+    errors.venue = 'Please enter the event venue.';
+  }
+  if (!data.organizer.trim()) {
+    errors.organizer = 'Please enter the organizer name.';
+  }
+
+  const cap = Number(data.capacity);
+  if (!data.capacity || Number.isNaN(cap) || cap <= 0 || !Number.isInteger(cap)) {
+    errors.capacity = 'Please enter a valid whole number capacity greater than 0.';
+  }
+
+  return errors;
+}
+
 function OrganizerDashboard() {
-  const [newEvent, setNewEvent] = useState({
-    title: '',
-    description: '',
-    category: 'Technical',
-    date: '',
-    time: '',
-    venue: '',
-    organizer: '',
-    capacity: '',
-  });
-  const [feedback, setFeedback] = useState('');
+  const [newEvent, setNewEvent] = useState(INITIAL_EVENT_FORM);
+  const [errors, setErrors] = useState({});
+  const [feedback, setFeedback] = useState(null);
+  const [events, setEvents] = useState(() => getAllEvents());
 
-  // Placeholder stats
-  const totalSampleEvents = sampleEvents.length;
-  const sampleRegistrationCount = 1; // TODO (Team Member 3): Replace with dynamic count from storage
+  const registrations = getRegistrations();
+  const customEventsCount = getCustomEvents().length;
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -32,15 +68,32 @@ function OrganizerDashboard() {
       ...prev,
       [name]: value,
     }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
   };
 
   const handleCreateEvent = (e) => {
     e.preventDefault();
-    // TODO (Team Member 3): Validate inputs and call saveCustomEvent(newEvent)
-    console.log('TODO: Create new event:', newEvent);
-    setFeedback(
-      'TODO: Organizer event creation and LocalStorage persistence are not implemented yet.'
-    );
+    setFeedback(null);
+
+    const validationErrors = validateEventForm(newEvent);
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+
+    const result = saveCustomEvent(newEvent);
+    setFeedback({
+      type: result.success ? 'success' : 'error',
+      message: result.message,
+    });
+
+    if (result.success) {
+      setNewEvent(INITIAL_EVENT_FORM);
+      setErrors({});
+      setEvents(getAllEvents());
+    }
   };
 
   return (
@@ -51,17 +104,54 @@ function OrganizerDashboard() {
       <div className="stats-grid">
         <div className="stat-box">
           <h3>Total Events</h3>
-          <p className="stat-number">{totalSampleEvents}</p>
+          <p className="stat-number">{events.length}</p>
         </div>
         <div className="stat-box">
-          <h3>Total Registrations (Sample)</h3>
-          <p className="stat-number">{sampleRegistrationCount}</p>
+          <h3>Total Registrations</h3>
+          <p className="stat-number">{registrations.length}</p>
+        </div>
+        <div className="stat-box">
+          <h3>Organizer Created</h3>
+          <p className="stat-number">{customEventsCount}</p>
         </div>
       </div>
 
       <section className="section-block">
+        <h2>Event Registration Overview</h2>
+        <div className="table-wrapper">
+          <table className="events-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Registrations</th>
+              </tr>
+            </thead>
+            <tbody>
+              {events.map((evt) => {
+                const count = getRegistrationCountForEvent(evt.id);
+                return (
+                  <tr key={evt.id}>
+                    <td>
+                      <Link to={`/events/${evt.id}`}>{evt.title}</Link>
+                    </td>
+                    <td>{evt.category}</td>
+                    <td>{evt.date}</td>
+                    <td>
+                      {count} / {evt.capacity}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="section-block">
         <h2>Create New Event</h2>
-        <form className="basic-form" onSubmit={handleCreateEvent}>
+        <form className="basic-form" onSubmit={handleCreateEvent} noValidate>
           <div className="form-group">
             <label htmlFor="title">Event Title</label>
             <input
@@ -72,6 +162,7 @@ function OrganizerDashboard() {
               value={newEvent.title}
               onChange={handleChange}
             />
+            {errors.title && <span className="field-error">{errors.title}</span>}
           </div>
 
           <div className="form-group">
@@ -84,6 +175,9 @@ function OrganizerDashboard() {
               value={newEvent.description}
               onChange={handleChange}
             />
+            {errors.description && (
+              <span className="field-error">{errors.description}</span>
+            )}
           </div>
 
           <div className="form-group">
@@ -100,6 +194,9 @@ function OrganizerDashboard() {
                 </option>
               ))}
             </select>
+            {errors.category && (
+              <span className="field-error">{errors.category}</span>
+            )}
           </div>
 
           <div className="form-row">
@@ -112,6 +209,7 @@ function OrganizerDashboard() {
                 value={newEvent.date}
                 onChange={handleChange}
               />
+              {errors.date && <span className="field-error">{errors.date}</span>}
             </div>
 
             <div className="form-group">
@@ -124,6 +222,7 @@ function OrganizerDashboard() {
                 value={newEvent.time}
                 onChange={handleChange}
               />
+              {errors.time && <span className="field-error">{errors.time}</span>}
             </div>
           </div>
 
@@ -137,6 +236,7 @@ function OrganizerDashboard() {
               value={newEvent.venue}
               onChange={handleChange}
             />
+            {errors.venue && <span className="field-error">{errors.venue}</span>}
           </div>
 
           <div className="form-row">
@@ -150,6 +250,9 @@ function OrganizerDashboard() {
                 value={newEvent.organizer}
                 onChange={handleChange}
               />
+              {errors.organizer && (
+                <span className="field-error">{errors.organizer}</span>
+              )}
             </div>
 
             <div className="form-group">
@@ -158,10 +261,14 @@ function OrganizerDashboard() {
                 id="capacity"
                 name="capacity"
                 type="number"
+                min="1"
                 placeholder="e.g. 100"
                 value={newEvent.capacity}
                 onChange={handleChange}
               />
+              {errors.capacity && (
+                <span className="field-error">{errors.capacity}</span>
+              )}
             </div>
           </div>
 
@@ -169,7 +276,20 @@ function OrganizerDashboard() {
             Create Event
           </button>
 
-          {feedback && <p className="status-message">{feedback}</p>}
+          {feedback && (
+            <div
+              className={`alert ${
+                feedback.type === 'success' ? 'alert-success' : 'alert-error'
+              }`}
+            >
+              <p>{feedback.message}</p>
+              {feedback.type === 'success' && (
+                <Link to="/events" className="alert-link">
+                  View in Browse Events &rarr;
+                </Link>
+              )}
+            </div>
+          )}
         </form>
       </section>
     </div>

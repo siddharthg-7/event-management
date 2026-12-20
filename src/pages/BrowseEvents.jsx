@@ -1,27 +1,58 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Search } from 'lucide-react';
-import { sampleEvents, EVENT_CATEGORIES } from '../data/events';
+import { EVENT_CATEGORIES } from '../data/events';
+import { getAllEvents } from '../services/storage';
 import EventList from '../components/EventList';
 
 function BrowseEvents() {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialCategory = searchParams.get('category') || 'All';
 
-  // TODO (Team Member 1): Implement search filtering by title, description, or organizer.
-  // TODO (Team Member 1): Implement category filtering based on selectedCategory.
-  // TODO (Team Member 1): Merge custom organizer-created events from storage.js.
-  const handleSearchChange = (e) => {
-    setSearchQuery(e.target.value);
-    console.log('TODO: Filter events by search query:', e.target.value);
-  };
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState(
+    EVENT_CATEGORIES.includes(initialCategory) ? initialCategory : 'All'
+  );
+
+  const allEvents = useMemo(() => getAllEvents(), []);
+
+  const filteredEvents = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    return allEvents.filter((event) => {
+      const matchesCategory =
+        selectedCategory === 'All' || event.category === selectedCategory;
+
+      if (!matchesCategory) return false;
+      if (!query) return true;
+
+      return (
+        event.title.toLowerCase().includes(query) ||
+        event.description.toLowerCase().includes(query) ||
+        event.organizer.toLowerCase().includes(query) ||
+        event.venue.toLowerCase().includes(query)
+      );
+    });
+  }, [allEvents, searchQuery, selectedCategory]);
 
   const handleCategoryChange = (e) => {
-    setSelectedCategory(e.target.value);
-    console.log('TODO: Filter events by category:', e.target.value);
+    const nextCategory = e.target.value;
+    setSelectedCategory(nextCategory);
+    if (nextCategory === 'All') {
+      setSearchParams({});
+    } else {
+      setSearchParams({ category: nextCategory });
+    }
   };
 
-  // Currently displays all sample events without filtering
-  const displayedEvents = sampleEvents;
+  const handleClearFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('All');
+    setSearchParams({});
+  };
+
+  const hasActiveFilters =
+    searchQuery.trim() !== '' || selectedCategory !== 'All';
 
   return (
     <div className="page-container">
@@ -33,13 +64,18 @@ function BrowseEvents() {
           <Search size={16} />
           <input
             type="text"
-            placeholder="Search events... (TODO: filtering not implemented)"
+            aria-label="Search events"
+            placeholder="Search by title, description, venue, or organizer..."
             value={searchQuery}
-            onChange={handleSearchChange}
+            onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
 
-        <select value={selectedCategory} onChange={handleCategoryChange}>
+        <select
+          aria-label="Filter by category"
+          value={selectedCategory}
+          onChange={handleCategoryChange}
+        >
           <option value="All">All Categories</option>
           {EVENT_CATEGORIES.map((category) => (
             <option key={category} value={category}>
@@ -49,7 +85,25 @@ function BrowseEvents() {
         </select>
       </div>
 
-      <EventList events={displayedEvents} />
+      <div className="results-summary">
+        <span>
+          Showing {filteredEvents.length} of {allEvents.length} events
+        </span>
+        {hasActiveFilters && (
+          <button
+            type="button"
+            className="link-button"
+            onClick={handleClearFilters}
+          >
+            Clear filters
+          </button>
+        )}
+      </div>
+
+      <EventList
+        events={filteredEvents}
+        onClearFilters={hasActiveFilters ? handleClearFilters : null}
+      />
     </div>
   );
 }

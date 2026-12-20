@@ -1,10 +1,15 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { sampleEvents } from '../data/events';
+import {
+  getEventById,
+  getRegistrationCountForEvent,
+} from '../services/storage';
 import RegistrationForm from '../components/RegistrationForm';
 
 function Register() {
   const { id } = useParams();
-  const event = sampleEvents.find((item) => item.id === id);
+  const event = getEventById(id);
+  const [, setRefreshTick] = useState(0);
 
   if (!event) {
     return (
@@ -18,6 +23,9 @@ function Register() {
     );
   }
 
+  const registeredCount = getRegistrationCountForEvent(event.id);
+  const seatsLeft = Math.max(0, event.capacity - registeredCount);
+
   return (
     <div className="page-container">
       <Link to={`/events/${event.id}`} className="back-link">
@@ -30,9 +38,15 @@ function Register() {
         <p>
           {event.date} at {event.time} &bull; {event.venue}
         </p>
+        <p className="seats-info">
+          Seats available: {seatsLeft} of {event.capacity}
+        </p>
       </div>
 
-      <RegistrationForm event={event} />
+      <RegistrationForm
+        event={event}
+        onRegistered={() => setRefreshTick((t) => t + 1)}
+      />
     </div>
   );
 }

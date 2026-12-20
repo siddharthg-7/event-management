@@ -1,14 +1,13 @@
 import { Link } from 'react-router-dom';
-import { Calendar, MapPin, User } from 'lucide-react';
+import { Calendar, MapPin, User, Users } from 'lucide-react';
+import { getRegistrationCountForEvent } from '../services/storage';
 
-/**
- * Displays a single event summary card.
- * TODO (Team Member 1): Improve card layout, add category badge styling,
- * dynamic registration count indicator, and responsive card grid support.
- */
 function EventCard({ event }) {
+  const registeredCount = getRegistrationCountForEvent(event.id);
+  const isFull = registeredCount >= event.capacity;
+
   return (
-    <div className="event-card">
+    <article className="event-card">
       <div className="event-image-placeholder">
         <span>{event.category} Event</span>
       </div>
@@ -17,8 +16,8 @@ function EventCard({ event }) {
         <span className="event-category">{event.category}</span>
         <h3>{event.title}</h3>
         <p className="event-description">
-          {event.description.length > 100
-            ? `${event.description.slice(0, 100)}...`
+          {event.description.length > 105
+            ? `${event.description.slice(0, 105)}...`
             : event.description}
         </p>
 
@@ -32,18 +31,24 @@ function EventCard({ event }) {
           <p>
             <User size={14} /> {event.organizer}
           </p>
+          <p>
+            <Users size={14} /> {registeredCount} / {event.capacity} registered
+          </p>
         </div>
 
         <div className="event-card-actions">
           <Link to={`/events/${event.id}`} className="btn">
             View Details
           </Link>
-          <Link to={`/register/${event.id}`} className="btn btn-secondary">
-            Register
+          <Link
+            to={`/register/${event.id}`}
+            className={`btn btn-secondary ${isFull ? 'btn-disabled' : ''}`}
+          >
+            {isFull ? 'Full' : 'Register'}
           </Link>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 

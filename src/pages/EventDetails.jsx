@@ -1,29 +1,31 @@
 import { Link, useParams } from 'react-router-dom';
 import { Calendar, Clock, MapPin, User, Users, Tag } from 'lucide-react';
-import { sampleEvents } from '../data/events';
-import { getRegistrationCountForEvent } from '../services/storage';
+import {
+  getEventById,
+  getRegistrationCountForEvent,
+} from '../services/storage';
 
 function EventDetails() {
   const { id } = useParams();
-
-  // TODO (Team Member 1 / Team Member 3): Also check custom events stored in localStorage.
-  const event = sampleEvents.find((item) => item.id === id);
+  const event = getEventById(id);
 
   if (!event) {
-    // TODO (Team Member 1): Improve error state UI when event is not found.
     return (
       <div className="page-container">
-        <h1>Event Not Found</h1>
-        <p>Could not find an event with ID: {id}</p>
-        <Link to="/events" className="btn">
-          Back to Browse Events
-        </Link>
+        <div className="empty-state">
+          <h1>Event Not Found</h1>
+          <p>Could not find an event with ID: {id}</p>
+          <Link to="/events" className="btn">
+            Back to Browse Events
+          </Link>
+        </div>
       </div>
     );
   }
 
-  // Placeholder registration count (currently returns 0)
   const registeredCount = getRegistrationCountForEvent(event.id);
+  const seatsLeft = Math.max(0, event.capacity - registeredCount);
+  const isFull = seatsLeft === 0;
 
   return (
     <div className="page-container">
@@ -54,15 +56,19 @@ function EventDetails() {
           </p>
           <p>
             <Users size={16} /> <strong>Registration Info:</strong>{' '}
-            {registeredCount} / {event.capacity} seats filled (TODO: dynamic
-            count)
+            {registeredCount} / {event.capacity} seats filled ({seatsLeft}{' '}
+            remaining)
           </p>
         </div>
 
         <div className="details-actions">
-          <Link to={`/register/${event.id}`} className="btn">
-            Register for this Event
-          </Link>
+          {isFull ? (
+            <span className="btn btn-disabled">Event Full</span>
+          ) : (
+            <Link to={`/register/${event.id}`} className="btn">
+              Register for this Event
+            </Link>
+          )}
         </div>
       </div>
     </div>

@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
-import { sampleEvents, EVENT_CATEGORIES } from '../data/events';
+import { EVENT_CATEGORIES } from '../data/events';
+import { getAllEvents } from '../services/storage';
 import EventList from '../components/EventList';
 
 function Home() {
-  // Show first 3 events as upcoming highlights
-  const upcomingEvents = sampleEvents.slice(0, 3);
+  const allEvents = getAllEvents();
+  const upcomingEvents = allEvents.slice(0, 3);
 
   return (
     <div className="page-container">
@@ -27,11 +28,15 @@ function Home() {
 
       <section className="section-block">
         <h2>Event Categories</h2>
-        {/* TODO (Team Member 1): Link categories directly to filtered Browse Events view */}
         <ul className="category-list">
           {EVENT_CATEGORIES.map((category) => (
-            <li key={category} className="category-chip">
-              {category}
+            <li key={category}>
+              <Link
+                to={`/events?category=${encodeURIComponent(category)}`}
+                className="category-chip"
+              >
+                {category}
+              </Link>
             </li>
           ))}
         </ul>
@@ -40,7 +45,7 @@ function Home() {
       <section className="section-block">
         <div className="section-header">
           <h2>Upcoming Events</h2>
-          <Link to="/events">View all events &rarr;</Link>
+          <Link to="/events">View all {allEvents.length} events &rarr;</Link>
         </div>
         <EventList events={upcomingEvents} />
       </section>

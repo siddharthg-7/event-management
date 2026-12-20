@@ -1,20 +1,21 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getRegistrations } from '../services/storage';
+import { cancelRegistration, getRegistrations } from '../services/storage';
 
-/**
- * Displays the student's registered events.
- * TODO (Team Member 2):
- * 1. Load persisted registrations from localStorage via getRegistrations().
- * 2. Implement a proper empty state when the student has no registrations.
- * 3. Add ability to cancel/remove a registration if needed.
- */
 function MyRegistrations() {
-  const registrations = getRegistrations();
+  const [registrations, setRegistrations] = useState(() => getRegistrations());
   const [selectedRegId, setSelectedRegId] = useState(null);
 
   const toggleDetails = (regId) => {
     setSelectedRegId((prev) => (prev === regId ? null : regId));
+  };
+
+  const handleCancel = (regId) => {
+    const updated = cancelRegistration(regId);
+    setRegistrations(updated);
+    if (selectedRegId === regId) {
+      setSelectedRegId(null);
+    }
   };
 
   return (
@@ -25,7 +26,7 @@ function MyRegistrations() {
       </p>
 
       {registrations.length === 0 ? (
-        <div className="placeholder-note">
+        <div className="empty-state">
           <p>You have not registered for any events yet.</p>
           <Link to="/events" className="btn">
             Browse Events
@@ -39,7 +40,9 @@ function MyRegistrations() {
                 <div>
                   <h3>{reg.eventTitle}</h3>
                   <p>
-                    {reg.eventDate} &bull; {reg.eventVenue}
+                    {reg.eventDate}
+                    {reg.eventTime ? ` at ${reg.eventTime}` : ''} &bull;{' '}
+                    {reg.eventVenue}
                   </p>
                 </div>
                 <span className="status-badge">{reg.status}</span>
@@ -56,6 +59,13 @@ function MyRegistrations() {
                 <Link to={`/events/${reg.eventId}`} className="btn">
                   View Event
                 </Link>
+                <button
+                  type="button"
+                  className="btn btn-danger"
+                  onClick={() => handleCancel(reg.id)}
+                >
+                  Cancel
+                </button>
               </div>
 
               {selectedRegId === reg.id && (
@@ -75,6 +85,12 @@ function MyRegistrations() {
                   <p>
                     <strong>Year of Study:</strong> {reg.yearOfStudy}
                   </p>
+                  {reg.registeredAt && (
+                    <p>
+                      <strong>Registered On:</strong>{' '}
+                      {new Date(reg.registeredAt).toLocaleString()}
+                    </p>
+                  )}
                 </div>
               )}
             </div>

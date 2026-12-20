@@ -1,16 +1,20 @@
 import EventCard from './EventCard';
 
-/**
- * Renders a list of events.
- * TODO (Team Member 1): Add proper empty state handling when no events match
- * the search query or selected category.
- */
-function EventList({ events }) {
+function EventList({ events, onClearFilters }) {
   if (!events || events.length === 0) {
     return (
-      <p className="placeholder-note">
-        No events to display. (TODO: Implement empty state UI)
-      </p>
+      <div className="empty-state">
+        <p>No matching events found.</p>
+        {onClearFilters && (
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={onClearFilters}
+          >
+            Clear Filters
+          </button>
+        )}
+      </div>
     );
   }
 
