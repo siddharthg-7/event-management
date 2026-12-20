@@ -258,5 +258,3 @@ This repository is structured so up to 3 team members can work in parallel with 
 4. Test **Registration** on `/register/evt-1` with empty fields, valid fields, and duplicate submissions; refresh the page and verify `/my-registrations` retains the data.
 5. Test **Organizer Event Creation** on `/organizer`; verify the new event appears on `/events` and persists across reloads.
 6. Run `npm run build` to confirm there are no production build or bundling errors.
-#   e v e n t - m a n a g e m e n t  
- 
